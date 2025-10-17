@@ -1,0 +1,197 @@
+.game_screen{
+    width: 1280px;
+    height: 800px;
+    margin: 0 auto;
+    position: relative;
+    border: none;
+}
+
+.game_loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #9480E9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 10;
+}
+
+.loading_spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top: 4px solid #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+
+.loading_text {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+        .game-error {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #9480E9;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .error-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .error-message {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            max-width: 500px;
+        }
+
+        .retry-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .game-container {
+                height: calc(100vh - 80px);
+                margin-top: 80px;
+            }
+            
+            .error-message {
+                font-size: 0.9rem;
+                padding: 0 1rem;
+            }
+            
+            .loading-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-icon {
+                font-size: 3rem;
+            }
+            
+            .error-title {
+                font-size: 1.3rem;
+            }
+            
+            .retry-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+#guide{
+    width: 100%;
+    height: 460px;
+    background-color: #EEEFF2;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    margin: 80px 0px;
+}
+
+#guide_space{
+    width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.guide_text{
+    margin: 40px 0px;
+    display: flex;
+    align-items: center;
+}
+
+.guide_number{
+    width: 81px;
+    color: #F5F3FF;
+    font-size: 16px;
+    text-align: center;
+    padding: 16px 0px;
+    border-radius: 100%;
+    background-color: #9480E9;
+}
+
+.q_a{
+    margin-left: 20px;
+}
+
+.q_text{
+    color: #17181A;
+    font-size: 18px;
+}
+
+.a_text{
+    color: #7C808A;
+    font-size: 18px;
+}
+
+#cards{
+    width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.card{
+    position: relative;
+}
+
+.card_text{
+    font-size: 30px;
+    font-weight: 500;
+    color: #F5F3FF;
+    top: 35px;
+    left: 70px;
+    position: absolute;
+    z-index: 1;
+}
+
+.card_image{
+    width: 626px;
+    height: 180px;
+}

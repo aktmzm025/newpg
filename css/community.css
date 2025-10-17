@@ -1,0 +1,274 @@
+#main{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+#main_left{
+    width: 844px;
+}
+
+#main_right{
+    width: 408px;
+}
+
+.title_space{
+    height: 60px;
+}
+
+.title_text{
+    color: #17181A;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.right_contents{
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 1px 1px #EEEFF2;
+    margin-bottom: 20px;
+}
+
+.right_contents_title{
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.announcement{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0px;
+}
+
+.announcement_title{
+    font-size: 14px;
+}
+
+.announcement_date{
+    color: #7C808A;
+    font-size: 14px;
+}
+
+.member{
+    margin: 20px 0px 0px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.member_rank{
+    width: 30px;
+    height: 30px;
+    color: #F5F3FF;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    background-color: #9480E9;
+}
+
+.rank_name{
+    display: flex;
+    align-items: center;
+}
+
+.member_name{
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+.member_points{
+    color: #7C808A;
+    font-size: 14px;
+}
+
+#left_header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.category{
+    display: flex;
+    align-items: center;
+}
+
+.category_text{
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #EEEFF2;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.write_button{
+    color: #F5F3FF;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background-color: #9480E9;
+    cursor: pointer;
+    border: none;
+}
+
+.post_list{
+    margin: 30px 0px;
+    cursor: pointer;
+}
+
+.post_category{
+    color: #7C808A;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.post_title{
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.post_info{
+    display: flex;
+    align-items: center;
+}
+
+.post_user{
+    color: #9480E9;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.post_info_text{
+    color: #7C808A;
+    font-size: 14px;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+
+
+
+.comment_space{
+
+}
+
+.comment_space_title{
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.comment-write textarea{
+    resize:vertical;
+    border:1px solid #EEEFF2;
+    border-radius:8px;
+    padding: 10px;
+}
+
+
+.comment{
+    margin: 15px 0px;
+}
+
+.comment_info{
+    display: flex;
+    align-items: center;
+}
+
+.comment_user{
+    color: #9480E9;
+    font-size: 14px;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.comment_date{
+    color: #7C808A;
+    font-size: 14px;
+}
+
+
+
+
+
+
+/* ===== 채팅 ===== */
+.chat-box{background:#f8f9fa;border-radius:10px;padding:1rem}
+.chat-messages{height:200px;overflow-y:auto;margin-bottom:1rem;padding-right:.5rem}
+.chat-message{margin-bottom:.8rem;font-size:.9rem}
+.chat-user{font-weight:bold;color:#667eea}
+.chat-text{color:#333;margin-left:.5rem}
+.chat-input{display:flex;gap:.5rem}
+.chat-input input{flex:1;padding:.5rem;border:1px solid #ddd;border-radius:5px;font-size:.9rem}
+.chat-input button{background:#667eea;color:#fff;border:none;padding:.5rem 1rem;border-radius:5px;cursor:pointer;font-size:.9rem}
+.chat-input button:disabled{background:#ccc;cursor:not-allowed}
+
+/* ===== 모달 스타일 ===== */
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:none;justify-content:center;align-items:center;z-index:10000}
+.modal.show{display:flex}
+.modal-content{background:#fff;border-radius:15px;width:90%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-content.large{max-width:800px}
+.modal-header{padding:1.5rem;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.modal-header h3{margin:0;color:#333}
+.modal-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#999;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background .3s ease}
+.modal-close:hover{background:#f0f0f0}
+.modal-body{padding:1.5rem}
+
+
+/* ===== 폼 스타일 확장 ===== */
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;margin-bottom:.5rem;font-weight:600;color:#333}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.8rem;border:1px solid #ddd;border-radius:8px;font-size:1rem}
+.form-group textarea{resize:vertical;font-family:inherit}
+.form-actions{display:flex;gap:1rem;justify-content:flex-end;margin-top:1.5rem}
+
+/* ===== 버튼 스타일 확장 ===== */
+.btn{padding:.8rem 1.5rem;border:none;border-radius:8px;cursor:pointer;font-weight:600;transition:all .3s ease}
+.btn-primary{background:#667eea;color:#fff}
+.btn-primary:hover{background:#5a67d8;transform:translateY(-1px)}
+.btn-secondary{background:#6c757d;color:#fff}
+.btn-secondary:hover{background:#5a6268}
+
+/* ===== 게시글 상세 스타일 ===== */
+.post-info{display:flex;gap:1rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #eee;font-size:.9rem;color:#666}
+.post-content{line-height:1.8;margin-bottom:2rem;padding:1rem 0}
+.post-actions{text-align:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid #eee}
+.like-btn{background:#ff6b6b;color:#fff;display:inline-flex;align-items:center;gap:.5rem}
+.like-btn:hover{background:#ff5252;transform:translateY(-1px)}
+
+/* ===== 댓글 스타일 ===== */
+.comments-section h4{margin-bottom:1rem;color:#333}
+.comment-write{margin-bottom:1.5rem}
+.comment-write textarea{width:100%;margin-bottom:.5rem;resize:vertical;border:1px solid #ddd;border-radius:8px;padding:.8rem}
+.comment-item{padding:1rem;border:1px solid #eee;border-radius:8px;margin-bottom:1rem}
+.comment-header{display:flex;justify-content:space-between;margin-bottom:.5rem}
+.comment-author{font-weight:600;color:#667eea}
+.comment-date{font-size:.8rem;color:#999}
+.comment-content{line-height:1.6;color:#333}
+
+
+/* ===== 반응형 확장 - 커뮤니티 ===== */
+@media (max-width:768px){
+.modal-content{width:95%;margin:1rem;max-height:calc(100vh - 2rem)}
+.board-controls{flex-direction:column;align-items:stretch;gap:.5rem}
+.form-actions{flex-direction:column}
+.post-info{flex-direction:column;gap:.5rem}
+.popular-post-meta{justify-content:space-between}
+}
+
+@media (max-width:480px){
+.modal-header,.modal-body{padding:1rem}
+.community-stats{flex-direction:column;gap:1rem}
+.stat-item{padding:1rem}
+}
+
+/* ===== 인기 게시글 스타일 ===== */
+.popular-post{padding:.8rem 0;border-bottom:1px solid #eee;cursor:pointer;transition:background .3s ease}
+.popular-post:hover{background:#f8f9fa}
+.popular-post:last-child{border-bottom:none}
+.popular-post-title{font-size:.9rem;margin-bottom:.3rem;line-height:1.4;color:#333}
+.popular-post-meta{display:flex;gap:.5rem;font-size:.8rem;color:#666}

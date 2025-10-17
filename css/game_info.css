@@ -1,0 +1,136 @@
+.title_space{
+    height: 60px;
+}
+
+.title_text{
+    color: #17181A;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+#main_1{
+    margin-top: 100px;
+}
+
+.introduction_text_1{
+    font-size: 40px;
+    font-weight: 500;
+    text-align: center;
+    margin: 20px 0px;
+}
+
+.introduction_text_2{
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+#introduction_cards{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+.introduction_card{
+    width: 299px;
+    text-align: center;
+    border-radius: 15px;
+    padding: 40px 0px;
+    box-shadow: 0px 0px 1px 1px  #EEEFF2; 
+}
+
+.introduction_icon{
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.introduction_title{
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.introduction_text{
+    font-size: 18px;
+}
+
+
+
+#main_2{
+    margin-top: 150px;
+}
+
+#main_2_contents{
+    display: flex;
+    justify-content: space-between;
+}
+
+#game_info{
+    height: auto;
+    width: 844px;
+}
+
+.game_info_texts{
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game_info_title{
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.game_info_text{
+    font-size: 16px;
+    color: #7C808A;
+}
+
+#game_info_image{
+    width: 300px;
+    height: 267px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-right: 30px;
+}
+
+#main_3{
+    margin-top: 150px;
+}
+
+#main_3_contents{
+    display: flex;
+    justify-content: space-between;
+}
+
+.system{
+    width: 546px;
+    padding: 20px 40px;
+    border-radius: 15px;
+    background-color: #EEEFF2;
+}
+
+.system_title{
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.system_texts{
+    display: flex;
+    justify-content: space-between;
+}
+
+.system_text_1{
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.system_text_2{
+    font-size: 16px;
+    margin-bottom: 7px;
+}

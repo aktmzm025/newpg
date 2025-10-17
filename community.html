@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커뮤니티 - 게임 포털</title>
+    <link rel = "stylesheet" href = "css/common.css">
+    <link rel = "stylesheet" href = "css/community.css">
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    <script src="common-auth.js"></script>
+    <script src="community.js" defer></script>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <nav id = "nav_1">
+            <div class = "profile" id = "auth-buttons">
+                <a class = "nav_1_text" href = "/login" id = "loginBtn">로그인</a>
+                <a class = "nav_1_text" href = "/signup" id = "signupBtn">회원가입</a>
+            </div>
+        </nav>
+        <div class = "line"></div>
+        <nav id = "nav_2">
+            <a class = "nav_2_text" href = "game.html">게임 플레이</a>
+            <a class = "nav_2_text" href = "game-info.html">게임 정보</a>
+            <a class = "nav_2_text" href = "news.html">공지사항</a>
+            <a href = "index.html">
+                <img id = "logo" src = "image/logo/Logo_2_1.png">
+            </a>
+            <a class = "nav_2_text" href = "community.html">커뮤니티</a>
+            <a class = "nav_2_text" href = "media.html">미디어</a>
+            <a class = "nav_2_text" href = "customer-service.html">고객센터</a>
+        </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main id = "main">
+        <div id = "main_left">
+            <div id = "left_header">
+                <div class="category" id="categoryGrid"><!-- JS에서 동적으로 로드됨 --></div>
+                <button class="write_button" id="writeBtn">글쓰기</button>
+            </div>
+            <!-- <div class="board-controls">
+                <select id="categoryFilter" class="category-filter">
+                    <option value="전체">전체</option>
+                    <option value="자유">자유</option>
+                    <option value="공략">공략</option>
+                    <option value="질문">질문</option>
+                    <option value="창작">창작</option>
+                    <option value="건의">건의</option>
+                </select>
+            </div> -->
+            <div id="postList">
+                <!-- JS에서 동적으로 로드됨 -->
+            </div>
+            
+            <div class="pagination" id="pagination">
+                <!-- JS에서 동적으로 생성됨 -->
+            </div>
+        </div>
+
+
+        <div id = "main_right">
+
+            <!-- 공지사항 -->
+            <div class="right_contents">
+                <div class="right_contents_title">공지사항</div>
+                <div id="noticeList">
+                    <div class="announcement">
+                        <div class="announcement_title">[필독] 커뮤니티 이용 규칙</div>
+                        <div class="announcement_date">08.20</div>
+                    </div>
+                    <div class="line"></div>
+                    <div class="announcement">
+                        <div class="announcement_title">v1.2.5 업데이트 안내</div>
+                        <div class="announcement_date">08.18</div>
+                    </div>
+                    <div class="line"></div>
+                    <div class="announcement">
+                        <div class="announcement_title">신규 이벤트 안내</div>
+                        <div class="announcement_date">08.15</div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- 인기 게시글 -->
+            <div class="right_contents">
+                <div class="right_contents_title">인기글</div>
+                <div class="popular-posts" id="popularPosts"><!-- JS에서 동적으로 로드됨 -->
+                </div>
+            </div>
+    
+            <!-- 인기 회원 -->
+            <div class="right_contents">
+                <div class="right_contents_title">이달의 회원</div>
+                <div class="member">
+                    <div class="rank_name">
+                        <div class="member_rank">1</div>
+                        <div class="member_name">드래곤마스터</div>
+                    </div>
+                    <div class="member_points">1,234 포인트</div>
+                </div>
+                <div class="member">
+                    <div class="rank_name">
+                        <div class="member_rank">2</div>
+                        <div class="member_name">공략왕</div>
+                    </div>
+                    <div class="member_points">987 포인트</div>
+                </div>
+                <div class="member">
+                    <div class="rank_name">
+                        <div class="member_rank">3</div>
+                        <div class="member_name">헬퍼</div>
+                    </div>
+                    <div class="member_points">756 포인트</div>
+                </div>
+            </div>
+    
+            <!-- 실시간 채팅 -->
+            <div class="right_contents">
+                <div class="right_contents_title">실시간 채팅</div>
+
+                <div class="chat-box">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message">
+                            <span class="chat-user">플레이어A:</span>
+                            <span class="chat-text">누구 같이 레이드 할 사람?</span>
+                        </div>
+                        <div class="chat-message">
+                            <span class="chat-user">게이머B:</span>
+                            <span class="chat-text">저요! 초대해주세요</span>
+                        </div>
+                        <div class="chat-message">
+                            <span class="chat-user">헌터C:</span>
+                            <span class="chat-text">신규 던전 정말 어렵네요</span>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="로그인이 필요합니다..." disabled>
+                        <button id="chatSendBtn" disabled>전송</button>
+                    </div>
+                </div>
+
+                
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 글쓰기 모달 -->
+    <div id="writeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>새 게시글 작성</div>
+                <button class="modal-close" id="writeModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="writeForm">
+                    <div class="form-group">
+                        <label for="writeCategory">카테고리</label>
+                        <select id="writeCategory" required>
+                            <option value="">카테고리 선택</option>
+                            <option value="자유">자유</option>
+                            <option value="공략">공략</option>
+                            <option value="질문">질문</option>
+                            <option value="창작">창작</option>
+                            <option value="건의">건의</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="writeTitle">제목</label>
+                        <input type="text" id="writeTitle" placeholder="제목을 입력하세요" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="writeContent">내용</label>
+                        <textarea id="writeContent" placeholder="내용을 입력하세요" rows="10" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="write_button" id="writeCancelBtn">취소</button>
+                        <button type="submit" class="write_button" id="writeSubmitBtn">작성하기</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게시글 상세 모달 -->
+    <div id="postDetailModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="postDetailTitle">게시글 제목</h3>
+                <button class="modal-close" id="postDetailClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="post-info">
+                    <span class="post-author" id="postDetailAuthor">작성자</span>
+                    <span class="post-date" id="postDetailDate">작성일</span>
+                    <span class="post-views" id="postDetailViews">조회수</span>
+                    <span class="post-likes" id="postDetailLikes">좋아요</span>
+                </div>
+                <div class="post-content" id="postDetailContent">
+                    <!-- 게시글 내용 -->
+                </div>
+                <div class="post-actions">
+                    <button class="btn like-btn" id="likeBtn">
+                        <span id="likeIcon">❤️</span>
+                        <span id="likeText">좋아요</span>
+                    </button>
+                </div>
+
+                <div class="comment_space">
+                    <div class="comment_space_title">댓글</div>
+                    <div id="commentsList"><!-- 댓글 목록 --></div>
+                    <div class="comment-write">
+                        <textarea id="commentContent" placeholder="댓글을 입력하세요" rows="3"></textarea>
+                        <button class="btn" id="commentSubmitBtn">댓글 작성</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- 바텀 -->
+    <footer id = "footer">
+        <div id = "footer_space">
+            <div class = "footer_1">
+                <p>이용약관</p>
+                <div class = "footer_line"></div>
+                <p>개인정보 처리방침</p>
+                <div class = "footer_line"></div>
+                <p>사업자 정보 확인</p>
+                <div class = "footer_line"></div>
+                <p>채용 안내</p>
+                <div class = "footer_line"></div>
+                <p>자주 묻는 질문</p>
+            </div>
+            <div class = "footer_2">
+                <p>대표</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">홍길동</p>
+                <p>이메일</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">riverdice@river.co.kr</p>
+                <p>전화</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">02 - 1234 - 5678</p>
+                <p>팩스</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">1234 - 567 - 8900</p>
+            </div>
+                <div class = "footer_3">
+                <p>주소</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">서울 강남구 봉은사로 119 리버빌딩 6층</p>
+                <p>사업자 등록번호</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">123 - 45 - 67890</p>
+                <p>통신판매업 신고번호</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">제1234 - 서울강남 - 5678호</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

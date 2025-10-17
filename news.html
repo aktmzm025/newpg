@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공지사항 - 게임 포털</title>
+    <link rel = "stylesheet" href = "css/common.css">
+    <link rel="stylesheet" href="css/news.css">
+    <script src="common-auth.js"></script>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <nav id = "nav_1">
+            <div class = "profile" id = "auth-buttons">
+                <a class = "nav_1_text" href = "/login" id = "loginBtn">로그인</a>
+                <a class = "nav_1_text" href = "/signup" id = "signupBtn">회원가입</a>
+            </div>
+        </nav>
+        <div class = "line"></div>
+        <nav id = "nav_2">
+            <a class = "nav_2_text" href = "game.html">게임 플레이</a>
+            <a class = "nav_2_text" href = "game-info.html">게임 정보</a>
+            <a class = "nav_2_text" href = "news.html">공지사항</a>
+            <a href = "index.html">
+                <img id = "logo" src = "image/logo/Logo_2_1.png">
+            </a>
+            <a class = "nav_2_text" href = "community.html">커뮤니티</a>
+            <a class = "nav_2_text" href = "media.html">미디어</a>
+            <a class = "nav_2_text" href = "customer-service.html">고객센터</a>
+        </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main id = "main">
+        
+        <!-- 카테고리 -->
+        <div class="category" id="newsFilters">
+            <label for="categoryFilter" class = "category_title">카테고리</label>
+            <select id="categoryFilter" class = "category_select">
+                <option value="all">전체</option>
+                <option value="1">공지사항</option>
+                <option value="2">업데이트</option>
+                <option value="3">이벤트</option>
+                <option value="4">점검</option>
+                <option value="5">개발자노트</option>
+            </select>
+            <label for="sortFilter" class = "category_title">정렬</label>
+            <select id="sortFilter" class = "category_select">
+                <option value="latest">최신순</option>
+                <option value="views">조회수순</option>
+                <option value="important">중요 공지 우선</option>
+            </select>
+        </div>
+
+        <!-- 로딩 상태 -->
+        <div id="newsLoading" style="display: none;">
+            <p>공지사항을 불러오는 중...</p>
+        </div>
+
+        <!-- 뉴스 목록 -->
+        <div class="news" id="newsGrid"> <!-- 뉴스 항목들이 동적으로 추가됨 --></div>
+
+        <!-- 뉴스 상세보기 -->
+        <article class="news_detail" id="newsDetail" style="display: none;">
+            <div class="news_detail_header">
+                <span class="news_category" id="detailCategory"></span>
+                <div>
+                    <span class="news_detail_date" id="detailDate"></span>
+                    <span class="news_detail_view">조회수 <span id="detailViews"></span></span>
+                </div>
+            </div>
+            <div class = "line"></div>
+            <div class="news_detail_title" id="detailTitle"></div>
+            <p class="news_detail_text" id="detailContent"></p>
+            <div class = "line"></div>
+            <button class="back" onclick="closeNewsDetail()">이전</button>
+        </article>
+
+
+            <!-- 데이터 없음 상태 -->
+            <div id="noNews" style="display: none;">
+                <div>등록된 공지사항이 없습니다</div>
+            </div>
+
+            <!-- 페이지 버튼 -->
+            <div class="pagination" id="pagination">
+                <!-- 페이지 버튼들이 동적으로 추가됨 -->
+            </div>
+        </div>
+    </main>
+
+
+    <!-- 바텀 -->
+    <footer id = "footer">
+        <div id = "footer_space">
+            <div class = "footer_1">
+                <p>이용약관</p>
+                <div class = "footer_line"></div>
+                <p>개인정보 처리방침</p>
+                <div class = "footer_line"></div>
+                <p>사업자 정보 확인</p>
+                <div class = "footer_line"></div>
+                <p>채용 안내</p>
+                <div class = "footer_line"></div>
+                <p>자주 묻는 질문</p>
+            </div>
+            <div class = "footer_2">
+                <p>대표</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">홍길동</p>
+                <p>이메일</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">riverdice@river.co.kr</p>
+                <p>전화</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">02 - 1234 - 5678</p>
+                <p>팩스</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">1234 - 567 - 8900</p>
+            </div>
+                <div class = "footer_3">
+                <p>주소</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">서울 강남구 봉은사로 119 리버빌딩 6층</p>
+                <p>사업자 등록번호</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">123 - 45 - 67890</p>
+                <p>통신판매업 신고번호</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">제1234 - 서울강남 - 5678호</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 전역 변수
+        let currentPage = 1;
+        let currentCategory = 'all';
+        let currentSort = 'latest';
+        const itemsPerPage = 10;
+        let allNewsData = []; // 전체 뉴스 데이터 캐시
+
+        // DOM 요소
+        const newsGrid = document.getElementById('newsGrid');
+        const newsLoading = document.getElementById('newsLoading');
+        const noNews = document.getElementById('noNews');
+        const pagination = document.getElementById('pagination');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const sortFilter = document.getElementById('sortFilter');
+        const newsDetail = document.getElementById('newsDetail');
+        const newsFilters = document.getElementById('newsFilters');
+
+        // 카테고리 매핑
+        const categoryNames = {
+            '1': '공지사항',
+            '2': '업데이트', 
+            '3': '이벤트',
+            '4': '점검',
+            '5': '개발자노트'
+        };
+
+        const categoryClasses = {
+            '1': 'notice',
+            '2': 'update',
+            '3': 'event', 
+            '4': 'maintenance',
+            '5': 'dev'
+        };
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadNews();
+        });
+
+        // 이벤트 리스너 설정
+        function setupEventListeners() {
+            // 모바일 메뉴 토글
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            if (mobileToggle && navMenu) {
+                mobileToggle.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+            // 필터 변경 이벤트
+            categoryFilter.addEventListener('change', function() {
+                currentCategory = this.value;
+                currentPage = 1;
+                filterAndRenderNews();
+            });
+
+            sortFilter.addEventListener('change', function() {
+                currentSort = this.value;
+                currentPage = 1;
+                filterAndRenderNews();
+            });
+
+            // 스크롤 헤더 효과
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.header');
+                if (header) {
+                    if (window.scrollY > 100) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                }
+            });
+        }
+
+        // 뉴스 로드 (API에서 전체 데이터 가져오기)
+        async function loadNews() {
+            showLoading(true);
+
+            try {
+                // 전체 뉴스 데이터를 한 번에 가져옴 (페이지네이션 없이)
+                const response = await fetch(`/api/admin/news?limit=1000`);
+                if (!response.ok) {
+                    throw new Error('뉴스 데이터를 불러올 수 없습니다');
+                }
+
+                allNewsData = await response.json();
+                
+                // 필터링 및 렌더링
+                filterAndRenderNews();
+
+            } catch (error) {
+                console.error('뉴스 로드 오류:', error);
+                showError('뉴스를 불러올 수 없습니다.');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // 필터링 및 렌더링
+        function filterAndRenderNews() {
+            // 게시된 뉴스만 필터링
+            let filteredNews = allNewsData.filter(news => news.is_published);
+
+            // 카테고리 필터링
+            if (currentCategory !== 'all') {
+                filteredNews = filteredNews.filter(news => 
+                    String(news.category_id) === String(currentCategory)
+                );
+            }
+
+            // 정렬 적용
+            switch (currentSort) {
+                case 'views':
+                    filteredNews.sort((a, b) => (b.views || 0) - (a.views || 0));
+                    break;
+                case 'important':
+                    filteredNews.sort((a, b) => {
+                        if (a.is_important && !b.is_important) return -1;
+                        if (!a.is_important && b.is_important) return 1;
+                        return new Date(b.created_at) - new Date(a.created_at);
+                    });
+                    break;
+                default: // latest
+                    filteredNews.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            }
+
+            // 페이지네이션을 위한 데이터 슬라이싱
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedNews = filteredNews.slice(startIndex, endIndex);
+
+            renderNews(paginatedNews);
+            renderPagination(filteredNews.length);
+        }
+
+        // 뉴스 렌더링
+        function renderNews(newsData) {
+            if (!newsData || newsData.length === 0) {
+                showNoNews(true);
+                return;
+            }
+
+            showNoNews(false);
+
+            const newsHTML = newsData.map(news => {
+                const categoryClass = categoryClasses[news.category_id] || '';
+                const categoryName = categoryNames[news.category_id] || '기타';
+                const isImportant = news.is_important;
+                const createdDate = new Date(news.created_at);
+                const formattedDate = createdDate.toLocaleDateString('ko-KR');
+                
+                // 내용 미리보기 생성 (HTML 태그 제거)
+                const preview = stripHtml(news.content).substring(0, 150) + '...';
+
+                return `
+                    <article class="news_card ${isImportant ? 'important' : ''}" onclick="viewNews(${news.news_id})">
+                        <div class="news_detail_header">
+                            <div class="news_category ${categoryClass}">
+                                ${categoryName}
+                            </div>
+                            <div>                                
+                                <span class="news_detail_date">${formattedDate}</span>
+                                <span class="news_detail_view">조회수 ${news.views || 0}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="news_title">${escapeHtml(news.title)}</div>
+                            <div class="news_text">${escapeHtml(preview)}</div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            newsGrid.innerHTML = newsHTML;
+        }
+
+        // 페이지네이션 렌더링
+        function renderPagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            let paginationHTML = '';
+
+            // 이전 페이지
+            if (currentPage > 1) {
+                paginationHTML += `<a href="#" class="pagination-btn" onclick="changePage(${currentPage - 1}); return false;">이전</a>`;
+            }
+
+            // 페이지 번호들
+            for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
+                paginationHTML += `<a href="#" class="pagination-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i}); return false;">${i}</a>`;
+            }
+
+            // 다음 페이지
+            if (currentPage < totalPages) {
+                paginationHTML += `<a href="#" class="pagination-btn" onclick="changePage(${currentPage + 1}); return false;">다음</a>`;
+            }
+
+            pagination.innerHTML = paginationHTML;
+        }
+
+        // 페이지 변경
+        function changePage(page) {
+            currentPage = page;
+            filterAndRenderNews();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 뉴스 상세보기
+        async function viewNews(newsId) {
+            try {
+                // 이미 로드된 데이터에서 해당 뉴스 찾기
+                const newsData = allNewsData.find(news => news.news_id === newsId);
+                
+                if (!newsData) {
+                    throw new Error('뉴스를 찾을 수 없습니다');
+                }
+
+                // 조회수 증가 (비동기로 처리하되 실패해도 무시)
+                fetch(`/api/admin/news/${newsId}/view`, { method: 'POST' })
+                    .then(response => {
+                        if (response.ok) {
+                            // 조회수 업데이트 성공 시 로컬 데이터도 업데이트
+                            newsData.views = (newsData.views || 0) + 1;
+                        }
+                    })
+                    .catch(error => console.log('조회수 업데이트 실패:', error));
+
+                // 상세보기 화면 표시
+                displayNewsDetail(newsData);
+
+            } catch (error) {
+                console.error('뉴스 상세보기 오류:', error);
+                alert('뉴스를 불러올 수 없습니다. 다시 시도해주세요.');
+            }
+        }
+
+        // 뉴스 상세보기 화면 표시
+        function displayNewsDetail(newsData) {
+            const categoryClass = categoryClasses[newsData.category_id] || '';
+            const categoryName = categoryNames[newsData.category_id] || '기타';
+            const createdDate = new Date(newsData.created_at);
+            const formattedDate = createdDate.toLocaleDateString('ko-KR');
+
+            // 카테고리 설정
+            const detailCategory = document.getElementById('detailCategory');
+            detailCategory.className = `news-category ${categoryClass}`;
+            detailCategory.textContent = categoryName;
+
+            // 날짜 설정
+            document.getElementById('detailDate').textContent = formattedDate;
+
+            // 제목 설정
+            document.getElementById('detailTitle').textContent = newsData.title;
+
+            // 조회수 설정
+            document.getElementById('detailViews').textContent = newsData.views || 0;
+
+            // 내용 설정 (HTML 렌더링)
+            document.getElementById('detailContent').innerHTML = newsData.content;
+
+            // 목록 숨기고 상세보기 표시
+            newsGrid.style.display = 'none';
+            noNews.style.display = 'none';
+            pagination.style.display = 'none';
+            newsFilters.style.display = 'none';
+            newsDetail.style.display = 'block';
+
+            // 맨 위로 스크롤
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 상세보기 닫기
+        function closeNewsDetail() {
+            newsDetail.style.display = 'none';
+            newsGrid.style.display = 'grid';
+            pagination.style.display = 'flex';
+            newsFilters.style.display = 'flex';
+            
+            // 현재 필터에 맞는 목록 다시 렌더링
+            filterAndRenderNews();
+
+            // 맨 위로 스크롤
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 유틸리티 함수들
+        function showLoading(show) {
+            newsLoading.style.display = show ? 'block' : 'none';
+            newsGrid.style.display = show ? 'none' : 'grid';
+        }
+
+        function showNoNews(show) {
+            noNews.style.display = show ? 'block' : 'none';
+            newsGrid.style.display = show ? 'none' : 'grid';
+        }
+
+        function showError(message) {
+            newsGrid.innerHTML = `
+                <div>
+                    <div>오류가 발생했습니다</div>
+                    <div>${message}</div>
+                    <button onclick="loadNews()">다시 시도</button>
+                </div>
+            `;
+        }
+
+        function stripHtml(html) {
+            const tmp = document.createElement('DIV');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

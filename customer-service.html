@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객센터 - 게임 포털</title>
+    <link rel = "stylesheet" href = "css/common.css">
+    <link rel = "stylesheet" href = "css/customer_service.css">
+    <script src="common-auth.js"></script>
+    <script src="customer-service.js" defer></script>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <nav id = "nav_1">
+            <div class = "profile" id = "auth-buttons">
+                <a class = "nav_1_text" href = "/login" id = "loginBtn">로그인</a>
+                <a class = "nav_1_text" href = "/signup" id = "signupBtn">회원가입</a>
+            </div>
+        </nav>
+        <div class = "line"></div>
+        <nav id = "nav_2">
+            <a class = "nav_2_text" href = "game.html">게임 플레이</a>
+            <a class = "nav_2_text" href = "game-info.html">게임 정보</a>
+            <a class = "nav_2_text" href = "news.html">공지사항</a>
+            <a href = "index.html">
+                <img id = "logo" src = "image/logo/Logo_2_1.png">
+            </a>
+            <a class = "nav_2_text" href = "community.html">커뮤니티</a>
+            <a class = "nav_2_text" href = "media.html">미디어</a>
+            <a class = "nav_2_text" href = "customer-service.html">고객센터</a>
+        </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main id = "main">
+
+        <!-- 상단 버튼 -->
+        <div class="support_buttons" id="supportCategories">
+            <div class="support_button" data-category="chat">실시간 채팅</div>
+            <div class="support_button" data-category="guide">게임 가이드</div>
+            <!-- <div class="support_button" data-category="bug">버그 신고</div>
+            <div class="support_button" data-category="faq">자주 묻는 질문</div>
+            <div class="support_button" data-category="email">이메일 문의</div>
+            <div class="support_button" data-category="account">계정 지원</div> -->
+        </div>
+
+        <!-- 자주 묻는 질문 -->
+        <div id = "faq">
+            <div class = "title_space">
+                <div class = "title_text">자주 묻는 질문</div>
+            </div>
+            <div class="faq-list" id="faqList"><!-- JS에서 동적으로 로드됨 --></div>
+        </div>
+
+
+        <!-- 문의하기 섹션 -->
+        <div id="contact">
+            <div class = "title_space">
+                <div class = "title_text">문의</div>
+            </div>
+            <form id="inquiryForm">
+                <div class="form_title" for="inquiryType">문의 유형</div>
+                <select id="inquiryType" class="form_select" required>
+                    <option value="">문의 유형을 선택해주세요</option>
+                    <option value="bug">버그 신고</option>
+                    <option value="account">계정 문제</option>
+                    <option value="payment">결제 관련</option>
+                    <option value="gameplay">게임플레이 문의</option>
+                    <option value="suggestion">건의사항</option>
+                    <option value="other">기타</option>
+                </select>
+                <span class="form-error" id="inquiryTypeError"></span>
+                
+                <div class="form_title" for="userEmail">이메일 주소</div>
+                <input type="email" id="userEmail" class="form_input" placeholder="답변을 받을 이메일 주소를 입력해주세요" required>
+                <div class="form-error" id="userEmailError"></div>
+                
+                <div class="form_title" for="inquiryTitle">제목</div>
+                <input type="text" id="inquiryTitle" class="form_input" placeholder="문의 제목을 입력해주세요" required>
+                <div class="form-error" id="inquiryTitleError"></div>
+                
+                <div class="form_title" for="inquiryContent">문의 내용</div>
+                <textarea id="inquiryContent" class="form_textarea" placeholder="상세한 문의 내용을 입력해주세요. 문제 발생 상황, 기기 정보, 스크린샷 등을 포함하면 더 빠른 해결이 가능합니다." rows="6" required></textarea>
+                <div class="form-error" id="inquiryContentError"></div>
+
+                <div class="form_title" for="gameInfo">게임 정보 (선택사항)</div>
+                <input type="text" id="gameInfo" class="form_input" placeholder="닉네임, 레벨, 서버 등 (문제 해결에 도움이 됩니다)">
+
+                <div>
+                    <input type="checkbox" id="agreePrivacy" required>
+                    개인정보 수집 및 이용에 동의합니다
+                    <span class="form-error" id="agreePrivacyError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-container">
+                    </label>
+                </div>
+
+                <button type="submit" class="contact_button" id="submitInquiry">
+                    <span class="btn-text">문의하기</span>
+                    <div class="btn-loading" id="submitLoading" style="display: none;">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </button>
+            </form>
+        </div>
+
+        <!-- 연락처 정보 -->
+        <div id="contact_info">
+            <div class="contact_info_card">
+                <div class="contact_info_icon">📧</div>
+                <div>
+                    <div class="contact_info_title">이메일</div>
+                    <div>support@gameportal.com</div>
+                    <div>24시간 내 답변</div>
+                </div>
+            </div>
+            <div class="contact_info_card">
+                <div class="contact_info_icon">💬</div>
+                <div>
+                    <div class="contact_info_title">실시간 채팅</div>
+                    <div>월-금 09:00-18:00</div>
+                    <div>즉시 상담 가능</div>
+                </div>
+            </div>
+            <div class="contact_info_card">
+                <div class="contact_info_icon">📱</div>
+                <div>
+                    <div class="contact_info_title">이메일</div>
+                    <div>support@gameportal.com</div>
+                    <div>24시간 내 답변</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 문의 내역 -->
+        <div class="inquiry-history" id="inquiryHistorySection" style="display: none;">
+            <div class = "title_space">
+                <div class = "title_text">나의 문의 내역</div>
+            </div>
+            <div class="inquiry-list" id="inquiryList"><!-- JS에서 동적으로 로드됨 --></div>
+        </div>
+    </main>
+
+    <!-- 실시간 채팅 모달 -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content chat-modal">
+            <div class="modal-header">
+                <h3>실시간 상담</h3>
+                <div class="chat-status">
+                    <span class="status-indicator" id="chatStatus">연결 중...</span>
+                </div>
+                <button class="modal-close" id="chatModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="chat-container">
+                    <div class="chat-messages" id="supportChatMessages">
+                        <div class="chat-message system">
+                            <div class="message-content">
+                                <p>안녕하세요! 게임 포털 고객센터입니다.</p>
+                                <p>무엇을 도와드릴까요?</p>
+                            </div>
+                            <div class="message-time">지금</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="supportChatInput" placeholder="메시지를 입력하세요..." maxlength="500">
+                        <button id="supportChatSend" class="chat-send-btn">전송</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 바텀 -->
+    <footer id = "footer">
+        <div id = "footer_space">
+            <div class = "footer_1">
+                <p>이용약관</p>
+                <div class = "footer_line"></div>
+                <p>개인정보 처리방침</p>
+                <div class = "footer_line"></div>
+                <p>사업자 정보 확인</p>
+                <div class = "footer_line"></div>
+                <p>채용 안내</p>
+                <div class = "footer_line"></div>
+                <p>자주 묻는 질문</p>
+            </div>
+            <div class = "footer_2">
+                <p>대표</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">홍길동</p>
+                <p>이메일</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">riverdice@river.co.kr</p>
+                <p>전화</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">02 - 1234 - 5678</p>
+                <p>팩스</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">1234 - 567 - 8900</p>
+            </div>
+                <div class = "footer_3">
+                <p>주소</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">서울 강남구 봉은사로 119 리버빌딩 6층</p>
+                <p>사업자 등록번호</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">123 - 45 - 67890</p>
+                <p>통신판매업 신고번호</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">제1234 - 서울강남 - 5678호</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

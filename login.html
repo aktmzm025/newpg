@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+    <main id = "main">
+        <a href = "index.html">
+            <img id="login_logo" src="image/logo/Logo_2_1.png" alt="로고">
+        </a>
+        <form id="loginForm">
+            <div>
+                <label for="id" class="login_text">아이디</label>
+                <input type="text" id="id" maxlength="12" required>
+                <span class="error" id="idError"></span>
+            </div>
+            <div>
+                <label for="password" class="login_text">비밀번호</label>
+                <input type="password" id="password" maxlength="12" required>
+                <span class="error" id="passwordError"></span>
+            </div>
+            
+            <div class="checkbox">
+                <input type="checkbox" id="rememberMe">
+                <label for="rememberMe">로그인 상태 유지</label>
+            </div>
+            
+            <button type="submit" id="loginBtn">로그인</button>
+        </form>
+        
+        <div class="sign">
+            <p>계정이 없으신가요? <a href="signup.html">회원가입</a></p>
+        </div>
+    </main>
+
+    <script>
+        function showError(fieldId, message) {
+            document.getElementById(fieldId + 'Error').textContent = message;
+        }
+
+        function clearError(fieldId) {
+            document.getElementById(fieldId + 'Error').textContent = '';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // 에러 초기화
+            clearError('id');
+            clearError('password');
+
+            const id = document.getElementById('id').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            const loginBtn = document.getElementById('loginBtn');
+
+            let isValid = true;
+
+            // 아이디 검사
+            if (!id) {
+                showError('id', '아이디를 입력해주세요.');
+                isValid = false;
+            }
+
+            // 비밀번호 검사
+            if (!password) {
+                showError('password', '비밀번호를 입력해주세요.');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // 로딩 상태
+            loginBtn.disabled = true;
+            loginBtn.textContent = '로그인 중...';
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ id, password })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // 로그인 성공
+                    if (rememberMe) {
+                        localStorage.setItem('rememberUser', id);
+                    }
+                    
+                    // 사용자 정보 저장
+                    localStorage.setItem('currentUser', JSON.stringify(result.user));
+
+                    // 사용자 ID 저장
+                    const uid =
+                        (result?.user?.userId)
+                        ?? (result?.user?.username)
+                        ?? (result?.user?.id)
+                        ?? id;
+                    if (uid) {
+                        localStorage.setItem('userId', String(uid));
+                    }
+                    
+                    alert('로그인 성공!');
+                    window.location.href = '/'; // 메인 페이지로 이동
+                } else {
+                    // 로그인 실패
+                    if (result.error === '존재하지 않는 아이디입니다') {
+                        showError('id', result.error);
+                    } else if (result.error === '비밀번호가 틀렸습니다') {
+                        showError('password', result.error);
+                    } else {
+                        alert(result.error || '로그인 중 오류가 발생했습니다.');
+                    }
+                }
+            } catch (error) {
+                console.error('로그인 오류:', error);
+                alert('서버 연결 오류가 발생했습니다.');
+            } finally {
+                // 로딩 상태 해제
+                loginBtn.disabled = false;
+                loginBtn.textContent = '로그인';
+            }
+        });
+
+        // 페이지 로드 시 기억된 사용자 불러오기
+        document.addEventListener('DOMContentLoaded', function() {
+            const rememberedUser = localStorage.getItem('rememberUser');
+            if (rememberedUser) {
+                document.getElementById('id').value = rememberedUser;
+                document.getElementById('rememberMe').checked = true;
+            }
+
+            // 입력 필드 포커스 시 에러 제거
+            document.getElementById('id').addEventListener('focus', () => clearError('id'));
+            document.getElementById('password').addEventListener('focus', () => clearError('password'));
+        });
+    </script>
+</body>
+</html>

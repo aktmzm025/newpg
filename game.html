@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임</title>
+    <link rel = "stylesheet" href = "css/common.css">
+    <link rel = "stylesheet" href = "css/game.css">
+    <script src="common-auth.js"></script>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <nav id = "nav_1">
+            <div class = "profile" id = "auth-buttons">
+                <a class = "nav_1_text" href = "/login" id = "loginBtn">로그인</a>
+                <a class = "nav_1_text" href = "/signup" id = "signupBtn">회원가입</a>
+            </div>
+        </nav>
+        <div class = "line"></div>
+        <nav id = "nav_2">
+            <a class = "nav_2_text" href = "game.html">게임 플레이</a>
+            <a class = "nav_2_text" href = "game-info.html">게임 정보</a>
+            <a class = "nav_2_text" href = "news.html">공지사항</a>
+            <a href = "index.html">
+                <img id = "logo" src = "image/logo/Logo_2_1.png">
+            </a>
+            <a class = "nav_2_text" href = "community.html">커뮤니티</a>
+            <a class = "nav_2_text" href = "media.html">미디어</a>
+            <a class = "nav_2_text" href = "customer-service.html">고객센터</a>
+        </nav>
+    </header>
+
+    <!-- 메인 -->
+    <main>
+        <div class = "game_screen">
+            <!-- 로딩 화면 -->
+            <div class = "game_loading" id = "gameLoading">
+                <div class = "loading_spinner"></div>
+                <div class = "loading_text">게임 로딩 중...</div>
+            </div>
+            
+            <!-- React 게임 iframe -->
+            <iframe class="game_screen" id="gameFrame" src="http://localhost:3000" title="React Game"></iframe>
+        </div>
+        <div id = "guide">
+            <div id = "guide_space">
+                <div>
+                    <div class = "guide_text">
+                        <p class = "guide_number">GUIDE<br>No. 1</p>
+                        <div class = "q_a">
+                            <p class = "q_text">골드는 어디에 쓰이나요?</p>
+                            <p class = "a_text">골드를 모아 캐릭터의 스킨을 뽑을 수 있어요</p>
+                        </div>
+                    </div>
+                    <div class = "guide_text">
+                        <p class = "guide_number">GUIDE<br>No. 2</p>
+                        <div class = "q_a">
+                            <p class = "q_text">직업에 따라 뭐가 다른가요?</p>
+                            <p class = "a_text">직업에 따라 처음 가지고 있는 능력치가 달라져요</p>
+                        </div>
+                    </div>
+                    <div class = "guide_text">
+                        <p class = "guide_number">GUIDE<br>No. 3</p>
+                        <div class = "q_a">
+                            <p class = "q_text">어떤 카드를 쓰는게 좋을지 모르겠어요</p>
+                            <p class = "a_text">유저들이 공유해 주는 공략들을 보고 플레이해 보아요</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img id = "monter" src = "image/monster/12.png">
+                </div>
+            </div>
+        </div>
+        <div id = "cards">
+            <div class = "card">
+                <p class = "card_text">최신 업데이트 확인</p>
+                <img class = "card_image" src = "image/website/Card_1_2.png">
+            </div>
+            <div class = "card">
+                <p class = "card_text">유저 커뮤니티 바로가기</p>
+                <img class = "card_image" src = "image/website/Card_2_2.png">
+            </div>
+        </div>
+    </main>
+    
+    <!-- 바텀 -->
+    <footer id = "footer">
+        <div id = "footer_space">
+            <div class = "footer_1">
+                <p>이용약관</p>
+                <div class = "footer_line"></div>
+                <p>개인정보 처리방침</p>
+                <div class = "footer_line"></div>
+                <p>사업자 정보 확인</p>
+                <div class = "footer_line"></div>
+                <p>채용 안내</p>
+                <div class = "footer_line"></div>
+                <p>자주 묻는 질문</p>
+            </div>
+            <div class = "footer_2">
+                <p>대표</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">홍길동</p>
+                <p>이메일</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">riverdice@river.co.kr</p>
+                <p>전화</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">02 - 1234 - 5678</p>
+                <p>팩스</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">1234 - 567 - 8900</p>
+            </div>
+                <div class = "footer_3">
+                <p>주소</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">서울 강남구 봉은사로 119 리버빌딩 6층</p>
+                <p>사업자 등록번호</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">123 - 45 - 67890</p>
+                <p>통신판매업 신고번호</p>
+                <div class = "footer_line"></div>
+                <p class = "footer_text">제1234 - 서울강남 - 5678호</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 모바일 메뉴 토글
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (mobileToggle && navMenu) {
+            mobileToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // 스크롤 효과
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (header) {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // 게임 로딩 관리
+        const gameFrame = document.getElementById('gameFrame');
+        const gameLoading = document.getElementById('gameLoading');
+        
+        // 3001(localStorage) → 3000(iframe)로 userId 전달: iframe src에 ?userId= 붙이기
+        (function attachUserIdToIframe() {
+            try {
+                // 로그인 시 저장한 정보에서 userId 추출 (여러 후보키 지원)
+                const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                const fallback = localStorage.getItem('userId');
+                const uid = user.userId || user.username || user.id || fallback || '';
+                if (!uid || !gameFrame) return;
+                const u = new URL(gameFrame.src, window.location.href);
+                u.searchParams.set('userId', uid);
+                // src가 이미 ?userId 갖고 있어도 덮어씀(최신값 보장)
+                gameFrame.src = u.toString();
+            } catch (e) {
+                console.warn('게임 iframe 링크 구성 실패:', e);
+            }
+        })();
+
+        function showLoading() {
+            gameLoading.style.display = 'flex';
+            gameFrame.style.display = 'none';
+        }
+
+        function showGame() {
+            gameLoading.style.display = 'none';
+            gameFrame.style.display = 'block';
+        }
+
+        // iframe 로드 완료 이벤트
+        gameFrame.addEventListener('load', function() {
+            setTimeout(() => {
+                showGame();
+            }, 1000); // 1초 딜레이로 로딩 화면 유지
+        });
+
+        // 페이지 로드시 초기화
+        window.addEventListener('load', function() {
+            showLoading();
+        });
+
+        // 네비게이션 링크 활성화 상태 관리
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // 현재 페이지 링크는 활성 상태 유지
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                const href = this.getAttribute('href');
+                if (href && href.endsWith('.html')) {
+                    console.log('페이지 이동:', href);
+                }
+            });
+        });
+
+        // 현재 페이지의 네비게이션 링크 활성화
+        const currentPage = 'game.html';
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

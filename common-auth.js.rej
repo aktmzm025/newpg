@@ -1,0 +1,22 @@
+diff a/new pg/common-auth.js b/new pg/common-auth.js	(rejected hunks)
+@@ -4,11 +4,17 @@
+  * 로그인 상태에 따라 헤더의 인증 버튼을 업데이트하는 함수
+  */
+ function updateAuthButtons() {
+-    const authButtons = document.querySelector('.auth-buttons');
+-    if (!authButtons) return;
++    // ✅ 수정: HTML의 id="auth-buttons"에 맞춤
++    const authButtons = document.querySelector('#auth-buttons');
++    
++    if (!authButtons) {
++        console.error('❌ auth-buttons 요소를 찾을 수 없습니다!');
++        console.log('현재 페이지:', window.location.pathname);
++        return;
++    }
+     
+     const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+-    console.log('현재 사용자:', currentUser); // 디버깅용
++    console.log('🔍 현재 사용자:', currentUser); // 디버깅용
+     
+     if (currentUser) {
+         // 로그인된 상태 - 아이디, 골드, 회원정보, 로그아웃 버튼 표시
